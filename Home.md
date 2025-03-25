@@ -66,6 +66,7 @@ uint16_t checksum(void *b, int32_t len) {
     sum += (sum >> 16);
     return (uint16_t)(~sum);
 }
+```
 
 # Принцип роботи ping
 
@@ -88,6 +89,7 @@ gettimeofday(&start, NULL);
 // ... Відправка та очікування відповіді
 gettimeofday(&end, NULL);
 double rtt = (end.tv_sec - start.tv_sec) * 1000.0 + (end.tv_usec - start.tv_usec) / 1000.0;
+```
 
 ## Розв'язання hostname <-> IP
 
@@ -106,13 +108,13 @@ string domain = string(hp->h_name));
 
 Функція `gethostbyname` дозволяє визначити IP-адресу за доменним ім'ям:
 ```cpp
-// 
+// ...
 struct hostent *he = gethostbyname(hostname);
 if (he == nullptr) {
     herror("gethostbyname");
     exit(1);
 }
-// .
+// ...
 char* ip = strdup(inet_ntoa(*(struct in_addr *)he->h_addr));
 ```
 
